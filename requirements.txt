@@ -1,0 +1,4 @@
+typer==0.29.3
+rich==15.0.0
+pydantic==2.14.4
+PyYAML==6.0.4
