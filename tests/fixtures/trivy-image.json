@@ -1,0 +1,199 @@
+{
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ },
+ "ReportID": "01a261b2-11c7-771e-acd1-5f7256c6ce93",
+ "CreatedAt": "2026-12-10T20:43:09.639469172Z",
+ "ArtifactID": "sha256:836d7352ac49278990921f01340f8950de5e2ec547e1a960106c6313cfc6b830",
+ "ArtifactName": "registry.lab.test:5000/acme/app:1.0",
+ "ArtifactType": "container_image",
+ "Results": [
+  {
+   "Target": "/w/img.tar (debian 13.8)",
+   "Class": "os-pkgs",
+   "Type": "debian",
+   "Vulnerabilities": [
+    {
+     "VulnerabilityID": "CVE-2011-3374",
+     "PkgID": "apt@3.0.4",
+     "PkgName": "apt",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/apt@3.0.4?arch=amd64&distro=debian-13.8",
+      "UID": "1596960204cd6bed"
+     },
+     "InstalledVersion": "3.0.4",
+     "Status": "affected",
+     "Layer": {
+      "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+      "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+     },
+     "SeveritySource": "debian",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-3374",
+     "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+     },
+     "Fingerprint": "sha256:1c3ab731b1501fa4b47ab748f8d8a382e8f3720941bbfca3c6bfead15390f88e",
+     "Title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
+     "Description": "It was found that apt-key in apt, all versions, do not corre",
+     "Severity": "LOW",
+     "CweIDs": [
+      "CWE-347"
+     ],
+     "VendorSeverity": {
+      "debian": 1,
+      "nvd": 1
+     },
+     "CVSS": {
+      "nvd": {
+       "V2Vector": "AV:N/AC:M/Au:N/C:N/I:P/A:N",
+       "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+       "V2Score": 4.3,
+       "V3Score": 3.7
+      }
+     },
+     "References": [
+      "https://access.redhat.com/security/cve/cve-2011-3374"
+     ],
+     "PublishedDate": "2019-11-26T00:15:11.03Z",
+     "LastModifiedDate": "2024-11-21T01:30:22.61Z"
+    },
+    {
+     "VulnerabilityID": "TEMP-0841856-B18BAF",
+     "PkgID": "bash@5.2.37-2+b10",
+     "PkgName": "bash",
+     "PkgIdentifier": {
+      "PURL": "pkg:deb/debian/bash@5.2.37-2%2Bb10?arch=amd64&distro=debian-13.8",
+      "UID": "2fc35dd52e2c153a"
+     },
+     "InstalledVersion": "5.2.37-2+b10",
+     "Status": "affected",
+     "Layer": {
+      "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+      "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+     },
+     "SeveritySource": "debian",
+     "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0841856-B18BAF",
+     "DataSource": {
+      "ID": "debian",
+      "Name": "Debian Security Tracker",
+      "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+     },
+     "Fingerprint": "sha256:dac5c7329e77240f65904079441a7122140d1e6c5b3a741d348c45a917fd010c",
+     "Title": "[Privilege escalation possible to other user than root]",
+     "Severity": "LOW",
+     "VendorSeverity": {
+      "debian": 1
+     },
+     "Description": ""
+    }
+   ]
+  },
+  {
+   "Target": "Python",
+   "Class": "lang-pkgs",
+   "Type": "python-pkg",
+   "Vulnerabilities": [
+    {
+     "VulnerabilityID": "CVE-2026-114613",
+     "VendorIDs": [
+      "GHSA-j586-36cw-2gc2"
+     ],
+     "PkgID": "msgpack@1.1.2",
+     "PkgName": "msgpack",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/msgpack@1.1.2",
+      "UID": "33820b693fb1213e",
+      "BOMRef": "pkg:pypi/msgpack@1.1.2"
+     },
+     "InstalledVersion": "1.1.2",
+     "FixedVersion": "1.2.3",
+     "Status": "fixed",
+     "Layer": {
+      "Digest": "sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593",
+      "DiffID": "sha256:4a70c909e606e9b43c928c8e3a4e2597f16851acb82fe02120cd6cf54bc6b79e"
+     },
+     "SeveritySource": "ghsa",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-114613",
+     "DataSource": {
+      "ID": "ghsa",
+      "Name": "GitHub Security Advisory pip",
+      "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+     },
+     "Fingerprint": "sha256:41b538a257c3d181abdbd9390d9a87931ec337b6783b3857b7029486eb90e216",
+     "Title": "msgpack: msgpack: Denial of Service via memory leak during map deserialization",
+     "Description": "MessagePack is the serializer implementation for Python msgp",
+     "Severity": "HIGH",
+     "CweIDs": [
+      "CWE-401"
+     ],
+     "VendorSeverity": {
+      "azure": 3,
+      "ghsa": 3,
+      "redhat": 3,
+      "ubuntu": 2
+     },
+     "CVSS": {
+      "ghsa": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      },
+      "redhat": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      }
+     },
+     "References": [
+      "https://access.redhat.com/security/cve/CVE-2026-114613"
+     ],
+     "PublishedDate": "2026-10-22T19:17:37.733Z",
+     "LastModifiedDate": "2026-10-23T21:17:21.823Z"
+    },
+    {
+     "VulnerabilityID": "GHSA-6v7p-g79w-8964",
+     "PkgID": "msgpack@1.1.2",
+     "PkgName": "msgpack",
+     "PkgIdentifier": {
+      "PURL": "pkg:pypi/msgpack@1.1.2",
+      "UID": "33820b693fb1213e",
+      "BOMRef": "pkg:pypi/msgpack@1.1.2"
+     },
+     "InstalledVersion": "1.1.2",
+     "FixedVersion": "1.2.1",
+     "Status": "fixed",
+     "Layer": {
+      "Digest": "sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593",
+      "DiffID": "sha256:4a70c909e606e9b43c928c8e3a4e2597f16851acb82fe02120cd6cf54bc6b79e"
+     },
+     "SeveritySource": "ghsa",
+     "PrimaryURL": "https://github.com/advisories/GHSA-6v7p-g79w-8964",
+     "DataSource": {
+      "ID": "ghsa",
+      "Name": "GitHub Security Advisory pip",
+      "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+     },
+     "Fingerprint": "sha256:3d8ca3339f0fcaf4729a8943879908525187c676bc00951a424fd4ce0ae854b4",
+     "Title": "MessagePack for Python: Out-of-bounds read / crash on Unpacker reuse after a caught error",
+     "Description": "### Impact\n\nIf the Unpacker is used repeatedly after an erro",
+     "Severity": "HIGH",
+     "VendorSeverity": {
+      "ghsa": 3
+     },
+     "CVSS": {
+      "ghsa": {
+       "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "V3Score": 7.5
+      }
+     },
+     "References": [
+      "https://github.com/msgpack/msgpack-python"
+     ],
+     "PublishedDate": "2026-06-19T21:42:55Z",
+     "LastModifiedDate": "2026-06-19T21:42:55Z"
+    }
+   ]
+  }
+ ]
+}

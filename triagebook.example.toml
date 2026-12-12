@@ -1,0 +1,18 @@
+# Opcional. Copialo como triagebook.toml junto a scope.yaml.
+
+# Catalogo KEV de CISA descargado a mano: la herramienta no usa la red.
+# kev_file = "kev.json"
+
+# Plantillas cuya ruta cambia en cada corrida ({{randstr}}): se deduplican por host.
+host_only = []
+
+[scoring]
+epss = 15        # puntos maximos por EPSS
+kev = 20
+confirmed = 5
+regressed = 5
+
+[scoring.severity]
+critical = 75
+high = 55
+medium = 35

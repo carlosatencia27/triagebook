@@ -1,0 +1,19 @@
+# Alcance autorizado. Ante la duda, triagebook rechaza.
+engagement: acme-2026-q1
+authorized_by: "Orden de trabajo 1234"   # opcional, solo informativo
+valid_from: 2026-01-05                   # opcional: descarta hallazgos fuera de la ventana
+valid_until: 2026-01-23
+
+# Gana la PRIMERA regla que coincida: lo especifico va arriba.
+# Patrones: host exacto, *.dominio (no incluye el dominio raiz), IP o CIDR.
+# Un host tambien entra si la IP que reporto Nuclei cae en un CIDR incluido.
+include:
+  - {pattern: pay.acme.example, criticality: critical}   # x1.3
+  - {pattern: "*.dev.acme.example", criticality: low}    # x0.7
+  - acme.example
+  - "*.acme.example"
+  - 203.0.113.0/24
+
+# Siempre gana sobre include.
+exclude:
+  - vpn.acme.example

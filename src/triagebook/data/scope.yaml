@@ -1,0 +1,5 @@
+engagement: demo
+include:
+  - {pattern: pay.acme.example, criticality: critical}
+  - {pattern: "*.dev.acme.example", criticality: low}
+  - "*.acme.example"
