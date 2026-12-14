@@ -164,3 +164,19 @@ def test_one_bad_burp_issue_does_not_hide_the_rest():
 
 def test_all_parsers_are_registered():
     assert load_parsers() == {"nuclei": parse_nuclei, "trivy": parse_trivy, "burp": parse_burp}
+
+
+@pytest.mark.parametrize("fixture,count,when", [
+    ("burp-one.xml", 3, "2014-09-13T20:39:44+00:00"),   # CEST = UTC+2
+    ("burp-cwe.xml", 1, "2021-01-27T15:43:35+00:00"),   # WIB = UTC+7
+])
+def test_real_burp_exports(fixture, count, when):
+    found = ok(parse_burp(text(fixture), "b"))
+    assert len(found) == count and found[0].seen_at.isoformat() == when
+
+
+@pytest.mark.parametrize("zone,iso", [("CEST", "10:00:00+00:00"), ("COT", "17:00:00+00:00"), ("IST", "06:30:00+00:00"),
+                                      ("GMT+05:30", "06:30:00+00:00"), ("EDT", "16:00:00+00:00")])
+def test_burp_zone_abbreviations(zone, iso):
+    (f,) = ok(parse_burp(burp(ISSUE.format(sev="Low"), when=f"Tue Jan 06 12:00:00 {zone} 2026"), "b"))
+    assert f.seen_at.isoformat() == "2026-01-06T" + iso

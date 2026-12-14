@@ -3,7 +3,7 @@ import html
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Iterator
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta, timezone
 from ipaddress import ip_address
 
 from .models import ParseIssue, RawFinding, Severity
@@ -33,11 +33,27 @@ def parse_burp(text: str, name: str) -> Iterator[RawFinding | ParseIssue]:
             yield finding
 
 
+# Siglas que escribe Java en `exportTime`, en horas respecto de UTC. IST se toma como India.
+ZONES = {"UTC": 0, "GMT": 0, "Z": 0, "WET": 0, "WEST": 1, "BST": 1, "CET": 1, "CEST": 2, "EET": 2, "EEST": 3,
+         "MSK": 3, "IST": 5.5, "ICT": 7, "WIB": 7, "SGT": 8, "CST": -6, "HKT": 8, "JST": 9, "KST": 9, "AEST": 10,
+         "AEDT": 11, "NZST": 12, "NZDT": 13, "EST": -5, "EDT": -4, "CDT": -5, "MST": -7, "MDT": -6,
+         "PST": -8, "PDT": -7, "COT": -5, "PET": -5, "ECT": -5, "VET": -4, "BOT": -4, "CLT": -4, "CLST": -3,
+         "ART": -3, "BRT": -3, "UYT": -3}
+
+
 def _export_time(value: str) -> datetime:
-    """`Tue Jan 06 12:00:00 COT 2026`. Las siglas de zona son ambiguas: salvo UTC, se asume la local."""
+    """`Tue Jan 06 12:00:00 COT 2026`. Una sigla desconocida se toma como hora local."""
     _, month, day, clock, zone, year = value.split()
     when = datetime.strptime(f"{month} {day} {clock} {year}", "%b %d %H:%M:%S %Y")
-    return when.replace(tzinfo=UTC) if zone in ("UTC", "GMT") else when.astimezone(UTC)
+    offset = re.fullmatch(r"GMT([+-])(\d\d):?(\d\d)", zone)
+    if offset:
+        sign = -1 if offset[1] == "-" else 1
+        hours = sign * (int(offset[2]) + int(offset[3]) / 60)
+    elif zone in ZONES:
+        hours = ZONES[zone]
+    else:
+        return when.astimezone(UTC)
+    return when.replace(tzinfo=timezone(timedelta(hours=hours))).astimezone(UTC)
 
 
 def _issue(issue: ET.Element, ref: str, seen: datetime) -> RawFinding | None:
