@@ -54,7 +54,8 @@ triagebook ingest burp-issues.xml --parser burp   # Target > Issues > Report iss
 
 Trivy no tiene host. El hallazgo queda en `artifact:acme/app`, sin la etiqueta ni el digest, así que una imagen nueva
 mantiene la misma identidad. Inclúyelo en `scope.yaml` con `artifact:acme/*`. De los secretos solo se guarda la regla,
-nunca el valor. Para Burp, la hora de exportación se toma como hora local salvo que diga UTC o GMT.
+nunca el valor. Para Burp se convierten las siglas de zona habituales (CEST, COT, IST como India, etc.); una desconocida se toma como hora local.
+Probado con exportaciones reales de Burp de 2014 a 2021.
 
 ### Jira
 
