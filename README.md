@@ -129,3 +129,7 @@ Luego: `triagebook ingest out.txt --parser mytool`.
 Usa esta herramienta solo con resultados de sistemas que tengas autorización escrita para evaluar. `triagebook` no escanea
 ni contacta ningún sistema, por lo que no tiene modos activos. El alcance de `scope.yaml` evita que un hallazgo de un tercero
 llegue a tu reporte, pero **no reemplaza** el control de alcance del escáner: ahí es donde sale el tráfico.
+
+---
+
+**Created By: Carlos Atencia**
