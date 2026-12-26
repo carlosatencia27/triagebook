@@ -2,6 +2,8 @@
 
 [![ci](https://github.com/carlosatencia27/triagebook/actions/workflows/ci.yml/badge.svg)](https://github.com/carlosatencia27/triagebook/actions/workflows/ci.yml)
 
+> **In English:** a triage memory for long penetration tests. It imports Nuclei, Trivy and Burp findings, remembers every decision across rescans and keeps one prioritized queue. Offline Python CLI backed by a single SQLite file.
+
 Memoria y priorización para hallazgos de [Nuclei](https://github.com/projectdiscovery/nuclei), Trivy y Burp en trabajos largos.
 Offline, un archivo SQLite, sin servidor.
 
